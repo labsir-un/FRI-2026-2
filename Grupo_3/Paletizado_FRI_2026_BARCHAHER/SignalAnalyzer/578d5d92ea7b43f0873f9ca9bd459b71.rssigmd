@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Metadata Version="1">
+  <Id>578d5d92ea7b43f0873f9ca9bd459b71</Id>
+  <Name>Recording-20</Name>
+  <EventCount>1</EventCount>
+  <StartedUtc>2026-12-13T02:04:56.6516832Z</StartedUtc>
+  <EndedUtc>2026-12-13T02:07:00.7057221Z</EndedUtc>
+  <TotalTime>0</TotalTime>
+  <Signals />
+  <Sources>
+    <Source type="Station" id="{9d857bb3-bbfd-4a7c-8cd9-a0936367982d}" displayName="Paletizado_FRI_2026_BARCHAHER" />
+  </Sources>
+</Metadata>
