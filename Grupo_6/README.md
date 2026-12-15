@@ -2,8 +2,8 @@
 
 **Proyecto:** Reto 5 John Edilson Rodriguez Zabala
 
-**Integrantes:**
-- Por definir
+**Integrantes:** jorodiguezz
+
 ## Descripción del Proyecto
 Breve explicación de qué hace la herramienta, qué problema resuelve y qué robot o entorno utiliza.
 
