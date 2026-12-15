@@ -5,9 +5,9 @@
 
 Autores
 
-- *Juan Andres Barrera Rodriguez*
-- *Juan Angelo Chaves Umbarila*
-- *Gloria Elizabeth Hernandez Ortega*
+- *Juan Andres Barrera Rodriguez* --- Jbarreraro
+- *Juan Angelo Chaves Umbarila* --- jchavesu
+- *Gloria Elizabeth Hernandez Ortega* --- glhernandezo-glitch
 
 ### [Video Funcionamiento Celda Robotizada](https://www.youtube.com/watch?v=qpkGmrQUAAM)
 
