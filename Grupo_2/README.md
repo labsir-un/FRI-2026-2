@@ -18,7 +18,7 @@ Proyecto Final – Robótica Industrial · 2026-II · Universidad Nacional de Co
 8. [Tiempo de ciclo y comparación con el tiempo manual](#8-tiempo-de-ciclo-y-comparación-con-el-tiempo-manual)
 9. [Decisiones de diseño y aprendizajes](#9-decisiones-de-diseño-y-aprendizajes)
 10. [Cómo abrir y simular el proyecto](#10-cómo-abrir-y-simular-el-proyecto)
-11. [Video de sustentación]
+11. [Video de sustentación](#11-video-sustentacion)
 
 ---
 
@@ -333,3 +333,9 @@ Con esto el ciclo podría acercarse a **40–45 s** (estimación).
 4. Iniciar la simulación y usar **Iniciar** en la HMI.
 
 Requisitos: RobotStudio con RobotWare 6.16 y el complemento ScreenMaker.
+
+---
+
+## 11. video sustentacion
+
+https://drive.google.com/file/d/1AC5WsrlGd4Ll7tueO6QtUDRJ-OEszpYY/view?usp=sharing
