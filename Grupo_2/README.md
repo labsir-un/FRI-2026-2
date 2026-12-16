@@ -18,6 +18,7 @@ Proyecto Final – Robótica Industrial · 2026-II · Universidad Nacional de Co
 8. [Tiempo de ciclo y comparación con el tiempo manual](#8-tiempo-de-ciclo-y-comparación-con-el-tiempo-manual)
 9. [Decisiones de diseño y aprendizajes](#9-decisiones-de-diseño-y-aprendizajes)
 10. [Cómo abrir y simular el proyecto](#10-cómo-abrir-y-simular-el-proyecto)
+11. [Video de sustentación]
 
 ---
 
