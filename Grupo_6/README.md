@@ -32,7 +32,7 @@ Lógica de agarre y liberación: La sujeción física virtual del bulto en el ef
    
 La secuencia de operación se centralizó en el módulo RAPID Module1, estructurado de forma paramétrica para facilitar ajustes sin reescribir la rutina base:
 
-Cálculo de capas y mosaico: Se implementó la rutina CalcularPosicion para determinar dinámicamente las coordenadas de colocación (x, y, z) y orientación a lo largo de las cinco capas del paletizado sobre la estiba de $1200 x 1000 mm.
+Cálculo de capas y mosaico: Se implementó la rutina CalcularPosicion para determinar dinámicamente las coordenadas de colocación (x, y, z) y orientación a lo largo de las cinco capas del paletizado sobre la estiba de 1200 x 1000 mm.
 
 Refinamiento de offsets y seguridad: Se ejecutaron iteraciones empíricas en simulación ajustando las alturas de aproximación, los offsets de holgura (clearance) en la toma y depósito de los bultos, y los desplazamientos de transición para eliminar interferencias entre el Griper_Dedos, las cajas adyacentes y los rodillos, manteniendo la trayectoria dentro del volumen alcanzable del IRB 460.
 
