@@ -112,7 +112,47 @@ Liberación (Detacher): En la coordenada destino de cada una de las 5 capas, abr
 
 Holguras (clearance): Cada ciclo incluye offsets verticales previos y posteriores para liberar completamente la zona de rodillos o las cajas vecinas antes de desplazarse horizontalmente.
 
+## Descripción y capturas de la interfaz gráfica (HMI) desarrollada en ScreenMaker.
 
+La interfaz de usuario (HMI_Reto5) se diseñó en ABB ScreenMaker para ejecutarse en el FlexPendant virtual del controlador. Su función es supervisar el estado del paletizado en tiempo real y permitir al operador controlar el ciclo sin modificar el código RAPID.
+
+1. Controles de operación y configuración
+Todos los botones y campos de entrada están vinculados directamente a variables persistentes (PERS) definidas en Module1:
+
+Iniciar (bIniciar): Arranca el ciclo automático de paletizado (EjecutarEstiba). También se utiliza para reanudar el proceso cuando se encuentra en pausa (bPausar := FALSE).
+
+Pausar (bPausar): Activa la interrupción inmediata TRAP trPausa, deteniendo el movimiento del robot (StopMove) y apagando las bandas (DO_BandaBultos y DO_BandaEstibas) sin perder el punto de la trayectoria ni duplicar bultos.
+
+Ir a home (bIrHome): Detiene la banda de alimentación, limpia el candado bBultoEnBanda, aborta el ciclo actual de forma segura y retorna el manipulador ABB IRB 460 a la posición pHome.
+
+Reiniciar (bReiniciar): Restablece a cero el contador de estibas terminadas (nEstibas), apaga los indicadores de capa y actualiza los textos de progreso y tiempo de ciclo.
+
+Selector de capas (nCapasEstiba): Permite definir la altura de la estiba entre 1 y 5 capas (saturado por seguridad dentro de main() con maxCapas := 5).
+
+2. Monitoreo en tiempo real y visualización de capa
+La pantalla despliega las métricas operativas actualizadas durante la ejecución:
+
+Estado del sistema (sEstado): Indica la condición operativa actual (RUN, PAUSE, WAIT, HOME o STOP).
+
+Contadores y progreso: Muestra el avance de capas (sCapaTxt, ej. 1 / 5), el total de bultos colocados (sBultosTxt, ej. 5 / 25), el acumulado de estibas evacuadas (nEstibas) y el identificador del siguiente bulto del mosaico (sSiguiente, P1 a P5).
+
+Tiempo de ciclo (sCiclo): Despliega la duración en segundos del último ciclo de pick-and-place medido con el reloj interno relojCiclo.
+
+Mapa visual de la capa actual (bPos1 – bPos5): Cinco indicadores booleanos que se encienden de forma progresiva al momento en que Griper_Dedos sujeta cada bulto (MarcarPosicion pos) y se limpian al iniciar una nueva capa (LimpiarCapa).
+
+### Interfaz Gráfica de Operación (`HMI_Reto5`)
+
+*(Arrastra aquí tu captura de pantalla del FlexPendant)*
+
+| Sección en pantalla | Elemento / Indicador | Variable / Señal en `Module1` | Función |
+| :--- | :--- | :--- | :--- |
+| **Estiba Actual** | Bloques `P1` – `P5` | `bPos1` – `bPos5` | Muestra qué posiciones de la capa ya fueron recogidas/colocadas. |
+| **Estiba Actual** | `Capa` / `Bultos` | `sCapaTxt` / `sBultosTxt` | Progreso numérico de la estiba actual. |
+| **Estiba Actual** | `Capas por Estiba` | `nCapasEstiba` | Selector de altura de estiba (rango permitido: 1 a 5). |
+| **Control del Ciclo** | `Iniciar` / `Pausar` | `bIniciar` / `bPausar` | Arranque, reanudación e interrupción inmediata (`TRAP trPausa`). |
+| **Control del Ciclo** | `Ir a Home` / `Reiniciar Conteo` | `bIrHome` / `bReiniciar` | Retorno seguro a `pHome` y reinicio de contadores. |
+| **Señales y Contadores** | LEDs `0` / `1` | `DI_SensorBulto`, `DO_BandaBultos`, `DI_SensorEstiba`, `DO_BandaEstibas`, `DO_Gripper` | Estado en tiempo real de sensores, bandas y efector final. |
+| **Señales y Contadores** | `Estibas`, `Siguiente`, `Ciclo`, `Estado` | `nEstibas`, `sSiguiente`, `sCiclo`, `sEstado` | Métricas de producción, tiempo de ciclo y estado del controlador (`HOME`, `RUN`, `PAUSE`, `WAIT`). |
 
 
 
