@@ -4,7 +4,11 @@
 
 **Integrantes:** jorodiguezz
 
-## Descripción del Proyecto
+## Descripción de la solución creada, el alistamiento de la celda y los elementos modelados, a manera de
+bitácora del desarrollo del proyecto. 
+
+
+
 Breve explicación de qué hace la herramienta, qué problema resuelve y qué robot o entorno utiliza.
 
 ## Estructura de Archivos
