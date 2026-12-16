@@ -40,7 +40,9 @@ Interfaz de operación (FlexPendant HMI): Se configuró un panel de control en e
 
 Breve explicación de qué hace la herramienta, qué problema resuelve y qué robot o entorno utiliza.
 
+
 ## Diagrama de flujo de las acciones del robot, con sus respectivas descripciones.
+
 
 <img width="2720" height="1530" alt="diagrama flujo" src="https://github.com/user-attachments/assets/efec8cab-495b-457b-b6e2-9ad6566cde97" />
 
@@ -80,6 +82,19 @@ Descripción de cada etapa
        Completado: Al finalizar la quinta capa, el robot ejecuta el retorno a Home y concluye el ciclo automático.
 
 
+## Descripción y modelo de la herramienta diseñada (TCP y funcionamiento en la simulación).
+
+1. Arquitectura y creación de la herramienta (Griper_Dedos)
+   
+Tras descartar el efector importado Gripper_Horquillas por interferencias con los rodillos de la banda de alimentación, se modeló un mecanismo articulado propio en ABB RobotStudio compuesto por tres eslabones:
+
+   BaseLink (placa superior / base de montaje): Placa diseñada para acoplarse directamente a la brida (tool0) del ABB IRB 460 y soportar     los actuadores/dedos.
+
+   Medidas de la placa superior: [Largo] × [Ancho] × [Espesor] mm (ajustar con los valores exactos usados en Create Box/Cylinder o en el     CAD).
+   
+   Proceso de creación: Se generó la geometría sólida de la placa base alineada al sistema de coordenadas local, se modelaron los dos        dedos (Link_Izq y Link_Der) dimensionados para encajar entre los rodillos sin colisionar, y se ensamblaron como mecanismo mediante        Modeling > Create Mechanism definiendo las juntas prismáticas de apertura/cierre y los límites de carrera.
+   
+Link_Izq y Link_Der: Eslabones móviles simétricos que sujetan lateralmente los bultos de $600 \times 400 \times 200\text{ mm}$ y permiten la inserción entre los rodillos de la banda y el depósito en la estiba de $1200 \times 1000\text{ mm}$ sin interferir con cajas adyacentes.
 
 
 
