@@ -40,6 +40,53 @@ Interfaz de operación (FlexPendant HMI): Se configuró un panel de control en e
 
 Breve explicación de qué hace la herramienta, qué problema resuelve y qué robot o entorno utiliza.
 
+## Diagrama de flujo de las acciones del robot, con sus respectivas descripciones.
+
+<img width="2720" height="1530" alt="diagrama flujo" src="https://github.com/user-attachments/assets/efec8cab-495b-457b-b6e2-9ad6566cde97" />
+
+Descripción de cada etapa
+
+1. Inicio e inicialización: El robot ABB IRB 460 arranca el programa en Module1, reinicia los contadores de bulto y capa, verifica que el mecanismo Griper_Dedos esté abierto y se posiciona en el punto seguro Home.
+
+2. Evaluación de comandos HMI (FlexPendant): El controlador permanece en espera leyendo las señales de la interfaz de operación:
+
+   Si se activa Ir a home, el robot retorna de forma controlada a la posición de reposo y reinicia el estado de espera.
+   Si se activa Iniciar, el sistema entra en el ciclo automático de paletizado.
+   
+3. Verificación de presencia de carga: El programa consulta el estado lógico proveniente de los SmartComponents de la banda de alimentación (LineSensor y VolumeSensor procesados mediante LogicGate) hasta confirmar que un bulto de 600 x 400 x 200 mm se encuentra detenido en la zona de toma.
+
+4. Aproximación a recogida: El manipulador se desplaza a un punto sobre la banda con un offset en el eje Z para garantizar holgura vertical y evitar colisiones con el bulto o los rodillos.
+   
+5. Descenso e inserción: El robot baja verticalmente hasta la cota de agarre, ubicando los eslabones Link_Izq y Link_Der del Griper_Dedos en los espacios libres entre los rodillos de la banda.
+  
+6. Sujeción: Se ejecuta el cierre del Griper_Dedos y se dispara la señal del bloque Attacher para acoplar físicamente el bulto al efector final en la simulación.
+
+7. Ascenso de seguridad: El manipulador eleva la carga verticalmente hasta el plano de transición definido por el offset de holgura, liberando la estructura de la banda.
+
+8. Cálculo de destino (CalcularPosicion): El programa invoca la rutina paramétrica CalcularPosicion, que determina las coordenadas x, y, z y la orientación correspondientes en la estiba de 1200 x 1000 mm según el número de bulto y la capa actual (1 a 5).
+
+9. Aproximación a estiba: El robot se traslada hacia la vertical de la posición calculada manteniendo un offset superior para evitar interferencias con las cajas ya depositadas y respetando los límites de alcance del IRB 460 (previniendo el error 50027)
+
+10. Descenso a cota de depósito: Movimiento lineal descendente hasta posicionar la carga sobre la superficie de la estiba o de la capa inferior.
+    
+11. Liberación: Se acciona la apertura del Griper_Dedos y se activa el bloque Detacher para soltar el bulto sobre la estiba.
+
+12. Retiro y actualización: El manipulador asciende verticalmente a una altura segura e incrementa los contadores de control del mosaico y de capa.
+ 
+13. Evaluación de fin de ciclo:
+
+       No completado: Si faltan bultos por ubicar dentro de las 5 capas, el flujo regresa al estado de verificación del siguiente bulto.
+
+       Completado: Al finalizar la quinta capa, el robot ejecuta el retorno a Home y concluye el ciclo automático.
+
+
+
+
+
+
+
+
+
 ## Estructura de Archivos
 - `archivo_principal`: Descripción breve de su función.
 - `carpeta_extra/`: Contenido de la carpeta.
