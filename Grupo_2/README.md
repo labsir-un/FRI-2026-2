@@ -103,8 +103,7 @@ Definidas en [`rapid/EIO.cfg`](../rapid/EIO.cfg):
 - Masa de 15 kg y centro de gravedad en `[0, 0, 100]`.
 - Agarre y liberación con **Attacher** y **Detacher**, activados por `do_Ventosas`.
 - Lleva un **cepillo** integrado para limpiar la boquilla (`tCepillo`).
-<img width="422" height="355" alt="imagen" src="https://github.com/user-attachments/assets/10c47cca-fa9f-4cd9-91a3-ce9d614ec704" />
-
+<img width="422" height="355" alt="Captura de pantalla 2026-12-14 183814" src="https://github.com/user-attachments/assets/087f6dda-821a-47dc-a356-97d82718ab92" />
 
 ### 4.2 Boquilla fija (`tBoquilla`): TCP estacionario
 
@@ -119,7 +118,8 @@ PERS wobjdata wobjVidrio := [TRUE,TRUE,"",[[0,0,200],[0,1,0,0]],[[0,0,0],[1,0,0,
 - `robhold = TRUE` en el objeto de trabajo: el vidrio sí va sostenido por el robot.
 - El eje Z de la herramienta es el −X del mundo (hacia el robot), el eje X es −Y y el eje Y es +Z. Así el lado largo del vidrio queda horizontal y el corto vertical.
 - Con esta definición, la velocidad `v_tcp` de los `MoveC` es la del cordón respecto al vidrio.
-<img width="703" height="506" alt="imagen" src="https://github.com/user-attachments/assets/41560853-ab63-435a-afb2-21d159d96528" />
+<img width="871" height="617" alt="Captura de pantalla 2026-12-15 172242" src="https://github.com/user-attachments/assets/87b22fa5-902c-45a8-8a02-56a0b802c86c" />
+
 
 ---
 
@@ -177,7 +177,7 @@ CONST num cSemiY := 400;   ! medio ancho
 CONST num cInset := 12;    ! borde → centro del cordón
 CONST num cStand := 4;     ! separación boquilla–vidrio
 ```
-<img width="858" height="388" alt="imagen" src="https://github.com/user-attachments/assets/d3f4aa6b-d1e3-46f6-8b2d-9211b2b4f5b7" />
+<img width="1067" height="475" alt="Captura de pantalla 2026-12-15 172304" src="https://github.com/user-attachments/assets/145f6496-3adf-48f6-af64-f325c420cdbd" />
 
 
 ### 6.2 Cálculo de los puntos del cordón (`TargetBorde`)
