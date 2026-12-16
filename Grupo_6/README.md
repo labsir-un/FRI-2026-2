@@ -84,6 +84,10 @@ Descripción de cada etapa
 
 ## Descripción y modelo de la herramienta diseñada (TCP y funcionamiento en la simulación).
 
+
+<img width="792" height="438" alt="image" src="https://github.com/user-attachments/assets/cf5a2f13-46fb-4531-977d-eeae478d55ae" />
+
+
 1. Arquitectura y creación de la herramienta (Griper_Dedos)
    
 Tras descartar el efector importado Gripper_Horquillas por interferencias con los rodillos de la banda de alimentación, se modeló un mecanismo articulado propio en ABB RobotStudio compuesto por tres eslabones:
