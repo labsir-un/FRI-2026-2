@@ -96,6 +96,18 @@ Tras descartar el efector importado Gripper_Horquillas por interferencias con lo
    
 Link_Izq y Link_Der: Eslabones móviles simétricos que sujetan lateralmente los bultos de $600 \times 400 \times 200\text{ mm}$ y permiten la inserción entre los rodillos de la banda y el depósito en la estiba de $1200 \times 1000\text{ mm}$ sin interferir con cajas adyacentes.
 
+2. Definición del TCP (Tool Center Point)
+
+El TCP se ubicó en el eje central de simetría de Griper_Dedos, en el punto medio entre Link_Izq y Link_Der a la altura de contacto con el bulto, con el eje $Z$ perpendicular a la brida. Esta referencia permite que la rutina CalcularPosicion en Module1 apunte directamente al centro geométrico de cada bulto y simplifique los offsets verticales de aproximación y retiro.
+
+3. Funcionamiento en simulación (SmartComponent)
+   
+Agarre (Attacher): Al detectar el bulto (LineSensor / VolumeSensor), el robot desciende, cierra Link_Izq y Link_Der y activa Attacher para acoplar el bulto al TCP.
+
+Liberación (Detacher): En la coordenada destino de cada una de las 5 capas, abre los dedos y dispara Detacher para soltar la carga sobre la estiba bajo la física de la celda.
+
+Holguras (clearance): Cada ciclo incluye offsets verticales previos y posteriores para liberar completamente la zona de rodillos o las cajas vecinas antes de desplazarse horizontalmente.
+
 
 
 
