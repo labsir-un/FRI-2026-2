@@ -9,7 +9,7 @@
 - David Santiago Pérez
 
 **Docentes:** Ricardo Emiro Ramirez Heredia - Pedro Fabian Cardenas  
-**Carpeta completa proyecto:  (https://drive.google.com/drive/folders/1xbY1QKz02wUqVvZpmi2scH0s6CysqSSp?usp=drive_link)
+**Carpeta completa proyecto:**  (https://drive.google.com/drive/folders/1xbY1QKz02wUqVvZpmi2scH0s6CysqSSp?usp=drive_link)
 **Estación RobotStudio (Pack and Go `.rspag`):**: https://drive.google.com/file/d/1ikBmOCjuTE5jUcaPc7axqBLtH7mFgz_c/view?usp=drive_link
 **Video de Presentación :** https://drive.google.com/file/d/1GQ9CgoptiU5eSHRjQnqpIlUIfMiDtQnh/view?usp=sharing
 
