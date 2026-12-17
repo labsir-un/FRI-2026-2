@@ -155,8 +155,10 @@ Indicadores booleanos de E/S (LEDs 0 / 1):
    Gripper Cerrado (DO_Gripper)
    
    Métricas de ciclo: Estibas: 0 (nEstibas), Siguiente: P1 (sSiguiente), Ciclo: 0.0 s (sCiclo) y Estado: HOME (sEstado).   
+   
 
 <img width="1078" height="611" alt="WhatsApp Image 2026-12-16 at 6 49 03 PM (1)" src="https://github.com/user-attachments/assets/5790f9e2-17cc-4c78-8529-346347da9157" />
+
 
 
 | Sección en pantalla | Elemento / Indicador | Variable / Señal en `Module1` | Función |
@@ -172,14 +174,3 @@ Indicadores booleanos de E/S (LEDs 0 / 1):
 
 
 
-
-## Estructura de Archivos
-- `archivo_principal`: Descripción breve de su función.
-- `carpeta_extra/`: Contenido de la carpeta.
-
-## Requisitos e Instalación
-- Software necesario (ej. MATLAB, ABB RobotStudio, Python, etc.).
-- Pasos para ejecutar la herramienta.
-
-## Resultados / Evidencias
-Descripción de las pruebas realizadas o resultados obtenidos.
