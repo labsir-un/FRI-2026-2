@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="diagramaSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1120" width="1200" height="1120" class="w-full h-auto block mx-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+        </marker>
+        <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/>
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <!-- Fondo principal -->
+      <rect x="0" y="0" width="1200" height="1120" rx="14" fill="#f8fafc"/>
+
+      <!-- Encabezado oscuro -->
+      <rect x="0" y="0" width="1200" height="88" rx="14" fill="#0f172a"/>
+      <rect x="0" y="56" width="1200" height="32" fill="#0f172a"/>
+      <text x="600" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Código RAPID (Module1) — main() y Subrutina ChequearHMI()</text>
+      <text x="600" y="65" text-anchor="middle" font-size="13" fill="#cbd5e1">Diagrama de flujo estándar (ISO 5807) — Controlador IRB1200_5_90</text>
+
+      <!-- Título Columna Izquierda -->
+      <text x="340" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Flujo Principal: PROC main()</text>
+
+      <!-- 1. TERMINAL (INICIO) -->
+      <g filter="url(#shadow)">
+        <rect x="200" y="130" width="280" height="52" rx="26" ry="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="340" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">INICIO</text>
+        <text x="340" y="170" text-anchor="middle" font-size="11.5" fill="#1e40af">PROC main()</text>
+      </g>
+
+      <line x1="340" y1="182" x2="340" y2="206" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 2. PROCESO: Inicializar E/S -->
+      <g filter="url(#shadow)">
+        <rect x="135" y="208" width="410" height="58" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="340" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Inicializar E/S: Reset bandas y ventosa</text>
+        <text x="340" y="251" text-anchor="middle" font-size="11" fill="#475569">WaitTime 0.3 → Set bandas; Ir a Home</text>
+      </g>
+
+      <line x1="340" y1="266" x2="340" y2="294" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 3. DECISIÓN: ¿HMI_Iniciar = TRUE? -->
+      <g filter="url(#shadow)">
+        <polygon points="340,296 490,344 340,392 190,344" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="340" y="340" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">¿HMI_Iniciar = TRUE?</text>
+        <text x="340" y="357" text-anchor="middle" font-size="10.5" fill="#92400e">(WaitUntil)</text>
+      </g>
+
+      <!-- Rama NO (bucle de espera a la izquierda) -->
+      <path d="M 190 344 L 112 344 L 112 280 L 340 280" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="128" y="320" width="38" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="147" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Rama SÍ (abajo) -->
+      <line x1="340" y1="392" x2="340" y2="424" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="348" y="396" width="36" height="19" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="366" y="409" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- 4. PROCESO: Reiniciar LEDs -->
+      <g filter="url(#shadow)">
+        <rect x="145" y="426" width="390" height="58" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="340" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Reiniciar LEDs T1..T5, C1..C5</text>
+        <text x="340" y="469" text-anchor="middle" font-size="11" fill="#475569">y contadores parciales de caja</text>
+      </g>
+
+      <line x1="340" y1="484" x2="340" y2="512" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 5. SUBRUTINA: ChequearHMI() -->
+      <g filter="url(#shadow)">
+        <rect x="180" y="514" width="320" height="56" rx="4" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="196" y1="514" x2="196" y2="570" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="484" y1="514" x2="484" y2="570" stroke="#7e22ce" stroke-width="2"/>
+        <text x="340" y="546" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">ChequearHMI()</text>
+      </g>
+
+      <!-- Flecha punteada hacia el panel lateral de subrutina -->
+      <path d="M 500 542 L 605 542 L 605 245 L 628 245" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowPurple)"/>
+
+      <line x1="340" y1="570" x2="340" y2="598" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 6. E/S: Esperar sensores -->
+      <g filter="url(#shadow)">
+        <polygon points="150,600 550,600 528,660 128,660" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="339" y="625" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Esperar DI_SensorCaja = 1</text>
+        <text x="339" y="644" text-anchor="middle" font-size="11" fill="#166534">y sensor de cubierto (T o C)</text>
+      </g>
+
+      <line x1="340" y1="660" x2="340" y2="688" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 7. PROCESO: Pick & Place -->
+      <g filter="url(#shadow)">
+        <rect x="130" y="690" width="420" height="58" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="340" y="714" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Pick &amp; Place (MoveJ / MoveL + Offs)</text>
+        <text x="340" y="733" text-anchor="middle" font-size="11" fill="#475569">Activar DO_Ventosa → Reorientar → Soltar</text>
+      </g>
+
+      <line x1="340" y1="748" x2="340" y2="776" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 8. PROCESO: Actualizar LED -->
+      <g filter="url(#shadow)">
+        <rect x="145" y="778" width="390" height="56" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="340" y="801" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Actualizar LED (T_i / C_i := TRUE)</text>
+        <text x="340" y="820" text-anchor="middle" font-size="11" fill="#475569">y Siguiente en HMI</text>
+      </g>
+
+      <line x1="340" y1="834" x2="340" y2="862" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 9. DECISIÓN: ¿Caja completa (5 T + 5 C)? -->
+      <g filter="url(#shadow)">
+        <polygon points="340,864 500,914 340,964 180,914" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="340" y="909" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">¿Caja completa</text>
+        <text x="340" y="926" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">(5 T + 5 C)?</text>
+      </g>
+
+      <!-- Rama NO -> Bucle hacia ChequearHMI() -->
+      <path d="M 180 914 L 84 914 L 84 542 L 178 542" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="108" y="890" width="38" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="127" y="904" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Rama SÍ -> Despachar caja -->
+      <line x1="500" y1="914" x2="545" y2="914" stroke="#15803d" stroke-width="2.2"/>
+      <line x1="545" y1="914" x2="545" y2="972" stroke="#15803d" stroke-width="2.2"/>
+      <line x1="545" y1="972" x2="540" y2="972" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="506" y="890" width="36" height="19" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="524" y="903" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- 10. PROCESO: ContadorCajas += 1 / Despachar -->
+      <g filter="url(#shadow)">
+        <rect x="155" y="974" width="370" height="54" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="340" y="997" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">ContadorCajas += 1</text>
+        <text x="340" y="1015" text-anchor="middle" font-size="11" fill="#475569">Pulso DO_DespacharCaja</text>
+      </g>
+
+      <!-- Loop back desde Despachar caja -> Reiniciar LEDs T1..T5, C1..C5 -->
+      <path d="M 155 1001 L 46 1001 L 46 455 L 143 455" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+      <text x="56" y="445" font-size="10.5" font-weight="700" fill="#334155">Siguiente caja</text>
+
+      <!-- PANEL LATERAL DERECHO: Subrutina ChequearHMI() -->
+      <rect x="630" y="130" width="530" height="620" rx="14" fill="#faf5ff" stroke="#a855f7" stroke-width="2" stroke-dasharray="8,5"/>
+      <rect x="630" y="130" width="530" height="44" rx="12" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="895" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">Subrutina: ChequearHMI()</text>
+
+      <!-- Decisión HMI 1: ResetConteo -->
+      <g filter="url(#shadow)">
+        <polygon points="780,202 910,245 780,288 650,245" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <text x="780" y="241" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">¿HMI_ResetConteo</text>
+        <text x="780" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">= TRUE?</text>
+      </g>
+      <line x1="910" y1="245" x2="948" y2="245" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <rect x="912" y="223" width="32" height="17" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="928" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">SÍ</text>
+      <g filter="url(#shadow)">
+        <rect x="950" y="216" width="192" height="58" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+        <text x="1046" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ContadorCajas := 0</text>
+        <text x="1046" y="258" text-anchor="middle" font-size="10.5" fill="#475569">HMI_ResetConteo := FALSE</text>
+      </g>
+
+      <line x1="780" y1="288" x2="780" y2="338" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowRed)"/>
+      <rect x="788" y="302" width="32" height="17" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="804" y="314" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Decisión HMI 2: Paro -->
+      <g filter="url(#shadow)">
+        <polygon points="780,340 910,383 780,426 650,383" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <text x="780" y="379" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">¿HMI_Paro</text>
+        <text x="780" y="394" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">= TRUE?</text>
+      </g>
+      <line x1="910" y1="383" x2="948" y2="383" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <rect x="912" y="361" width="32" height="17" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="928" y="373" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">SÍ</text>
+      <g filter="url(#shadow)">
+        <rect x="950" y="354" width="192" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+        <text x="1046" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">HMI_Estado := "PARO"</text>
+        <text x="1046" y="395" text-anchor="middle" font-size="10" fill="#475569">Reset DO_Ventosa;</text>
+        <text x="1046" y="408" text-anchor="middle" font-size="10" fill="#475569">WHILE HMI_Paro</text>
+      </g>
+
+      <line x1="780" y1="426" x2="780" y2="478" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrowRed)"/>
+      <rect x="788" y="440" width="32" height="17" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="804" y="452" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Decisión HMI 3: Pausar -->
+      <g filter="url(#shadow)">
+        <polygon points="780,480 910,523 780,566 650,523" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <text x="780" y="519" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">¿HMI_Pausar</text>
+        <text x="780" y="534" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">= TRUE?</text>
+      </g>
+      <line x1="910" y1="523" x2="948" y2="523" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <rect x="912" y="501" width="32" height="17" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="928" y="513" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">SÍ</text>
+      <g filter="url(#shadow)">
+        <rect x="950" y="494" width="192" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+        <text x="1046" y="518" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">HMI_Estado := "PAUSA"</text>
+        <text x="1046" y="535" text-anchor="middle" font-size="10" fill="#475569">WHILE HMI_Pausar DO</text>
+        <text x="1046" y="548" text-anchor="middle" font-size="10" fill="#475569">WaitTime 0.1</text>
+      </g>
+
+      <!-- Fin de subrutina -->
+      <line x1="780" y1="566" x2="780" y2="626" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M 1046 556 L 1046 654 L 912 654" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <g filter="url(#shadow)">
+        <rect x="650" y="628" width="260" height="50" rx="25" ry="25" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="780" y="658" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Retornar a PROC main()</text>
+      </g>
+
+      <!-- LEYENDA ISO 5807 -->
+      <rect x="130" y="1052" width="940" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <rect x="166" y="1066" width="44" height="20" rx="10" ry="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+      <text x="220" y="1080" font-size="11.5" font-weight="600" fill="#334155">Inicio / Fin</text>
+
+      <rect x="334" y="1066" width="40" height="20" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+      <text x="384" y="1080" font-size="11.5" font-weight="600" fill="#334155">Proceso</text>
+
+      <polygon points="496,1064 516,1076 496,1088 476,1076" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+      <text x="526" y="1080" font-size="11.5" font-weight="600" fill="#334155">Decisión</text>
+
+      <polygon points="638,1066 680,1066 672,1086 630,1086" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <text x="690" y="1080" font-size="11.5" font-weight="600" fill="#334155">Entrada / Salida</text>
+
+      <rect x="838" y="1066" width="44" height="20" rx="2" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.6"/>
+      <line x1="844" y1="1066" x2="844" y2="1086" stroke="#7e22ce" stroke-width="1.6"/>
+      <line x1="876" y1="1066" x2="876" y2="1086" stroke="#7e22ce" stroke-width="1.6"/>
+      <text x="892" y="1080" font-size="11.5" font-weight="600" fill="#334155">Subrutina</text>
+    </svg>

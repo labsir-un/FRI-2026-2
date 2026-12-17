@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="diagramaSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" class="w-full h-auto block mx-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <!-- Fondo principal -->
+      <rect x="0" y="0" width="1120" height="900" rx="14" fill="#f8fafc"/>
+
+      <!-- Encabezado oscuro -->
+      <rect x="0" y="0" width="1120" height="88" rx="14" fill="#0f172a"/>
+      <rect x="0" y="56" width="1120" height="32" fill="#0f172a"/>
+      <text x="560" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">SC_BandaCajas — Lógica de Banda, Despacho y Generación</text>
+      <text x="560" y="65" text-anchor="middle" font-size="13" fill="#cbd5e1">Diagrama de flujo estándar (ISO 5807) — SmartComponent SC_BandaCajas</text>
+
+      <!-- 1. TERMINAL (ÓVALO INICIO) -->
+      <g filter="url(#shadow)">
+        <rect x="390" y="112" width="340" height="54" rx="27" ry="27" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="560" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">INICIO</text>
+        <text x="560" y="153" text-anchor="middle" font-size="11.5" fill="#1e40af">(SC_BandaCajas)</text>
+      </g>
+
+      <!-- Flecha 1 -> 2 -->
+      <line x1="560" y1="166" x2="560" y2="196" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 2. ENTRADA/SALIDA (PARALELOGRAMO INICIAL) -->
+      <g filter="url(#shadow)">
+        <polygon points="300,198 844,198 820,262 276,262" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="560" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Leer entradas: En_Banda3, Sacar_Caja</text>
+        <text x="560" y="244" text-anchor="middle" font-size="11.5" fill="#166534">Leer sensores: LineSensor_3, VolumeSensor</text>
+      </g>
+
+      <!-- Flecha 2 -> 3 -->
+      <line x1="560" y1="262" x2="560" y2="294" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 3. DECISIÓN PRINCIPAL: ¿Sacar_Caja = 1 o VolumeSensor = 1? -->
+      <g filter="url(#shadow)">
+        <polygon points="560,296 728,350 560,404 392,350" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="560" y="345" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">¿Sacar_Caja = 1</text>
+        <text x="560" y="363" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">o VolumeSensor = 1?</text>
+      </g>
+
+      <!-- RAMA SÍ (IZQUIERDA, FLECHA VERDE) -->
+      <path d="M 392 350 L 290 350 L 290 426" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="315" y="326" width="38" height="20" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="334" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- Proceso izq 1 -->
+      <g filter="url(#shadow)">
+        <rect x="130" y="428" width="320" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Activar Sink (Eliminar caja llena)</text>
+        <text x="290" y="474" text-anchor="middle" font-size="11.5" fill="#475569">y activar banda (300 mm/s)</text>
+      </g>
+
+      <line x1="290" y1="490" x2="290" y2="520" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Proceso izq 2 -->
+      <g filter="url(#shadow)">
+        <rect x="130" y="522" width="320" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="548" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Delay 1.0 s (LogicGate_5 AND)</text>
+        <text x="290" y="568" text-anchor="middle" font-size="11.5" fill="#475569">LogicGate_10 [OR] → Source_3</text>
+      </g>
+
+      <line x1="290" y1="584" x2="290" y2="614" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Proceso izq 3 -->
+      <g filter="url(#shadow)">
+        <rect x="130" y="616" width="320" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="642" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Generar nueva caja vacía</text>
+        <text x="290" y="662" text-anchor="middle" font-size="11.5" fill="#475569">(caja cubiertos)</text>
+      </g>
+
+      <line x1="290" y1="678" x2="290" y2="710" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- I/O izq 4 -->
+      <g filter="url(#shadow)">
+        <polygon points="145,712 455,712 435,774 125,774" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="290" y="738" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Hay_Caja := 0</text>
+        <text x="290" y="758" text-anchor="middle" font-size="11.5" fill="#166534">Moviendo_Cajas := 1</text>
+      </g>
+
+      <!-- Loop-back izquierda -->
+      <path d="M 135 743 L 64 743 L 64 230 L 286 230" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+      <!-- RAMA NO (DERECHA, FLECHA ROJA) -->
+      <path d="M 728 350 L 820 350 L 820 424" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="760" y="326" width="40" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="780" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Decisión 2 (derecha): ¿En_Banda3 = 1 y NO LineSensor_3? -->
+      <g filter="url(#shadow)">
+        <polygon points="820,426 984,480 820,534 656,480" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="820" y="475" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">¿En_Banda3 = 1</text>
+        <text x="820" y="493" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">y NO LineSensor_3?</text>
+      </g>
+
+      <!-- Rama SÍ (abajo, verde) -->
+      <line x1="820" y1="534" x2="820" y2="578" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="828" y="544" width="38" height="20" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="847" y="558" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- Proceso derecha -->
+      <g filter="url(#shadow)">
+        <rect x="655" y="580" width="330" height="68" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="820" y="608" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PhysicsControl: SurfaceVelocity = 1</text>
+        <text x="820" y="628" text-anchor="middle" font-size="11.5" fill="#475569">Mover caja hasta LineSensor_3</text>
+      </g>
+
+      <line x1="820" y1="648" x2="820" y2="710" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Rama NO (izquierda/alrededor, roja) -> directo al paralelogramo inferior -->
+      <path d="M 656 480 L 585 480 L 585 743 L 642 743" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="602" y="456" width="38" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="621" y="470" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- I/O derecha inferior -->
+      <g filter="url(#shadow)">
+        <polygon points="665,712 995,712 975,774 645,774" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="820" y="738" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Hay_Caja := LineSensor_3</text>
+        <text x="820" y="758" text-anchor="middle" font-size="11.5" fill="#166534">Moviendo_Cajas := SurfaceVel</text>
+      </g>
+
+      <!-- Loop-back derecha -->
+      <path d="M 985 743 L 1056 743 L 1056 230 L 834 230" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+      <text x="1046" y="218" text-anchor="end" font-size="11" font-weight="700" fill="#334155">Ciclo continuo</text>
+
+      <!-- LEYENDA ISO 5807 -->
+      <rect x="110" y="814" width="900" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Inicio/Fin -->
+      <rect x="142" y="829" width="44" height="20" rx="10" ry="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+      <text x="196" y="843" font-size="11.5" font-weight="600" fill="#334155">Inicio / Fin</text>
+
+      <!-- Proceso -->
+      <rect x="304" y="829" width="40" height="20" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+      <text x="354" y="843" font-size="11.5" font-weight="600" fill="#334155">Proceso</text>
+
+      <!-- Decisión -->
+      <polygon points="462,827 482,839 462,851 442,839" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+      <text x="492" y="843" font-size="11.5" font-weight="600" fill="#334155">Decisión</text>
+
+      <!-- Entrada/Salida -->
+      <polygon points="600,829 642,829 634,849 592,849" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <text x="652" y="843" font-size="11.5" font-weight="600" fill="#334155">Entrada / Salida</text>
+
+      <!-- Subrutina -->
+      <rect x="794" y="829" width="44" height="20" rx="2" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.6"/>
+      <line x1="800" y1="829" x2="800" y2="849" stroke="#7e22ce" stroke-width="1.6"/>
+      <line x1="832" y1="829" x2="832" y2="849" stroke="#7e22ce" stroke-width="1.6"/>
+      <text x="848" y="843" font-size="11.5" font-weight="600" fill="#334155">Subrutina</text>
+    </svg>

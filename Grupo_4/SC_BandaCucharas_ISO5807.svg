@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="diagramaSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" class="w-full h-auto block mx-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <!-- Fondo principal -->
+      <rect x="0" y="0" width="1120" height="820" rx="14" fill="#f8fafc"/>
+
+      <!-- Encabezado oscuro -->
+      <rect x="0" y="0" width="1120" height="88" rx="14" fill="#0f172a"/>
+      <rect x="0" y="56" width="1120" height="32" fill="#0f172a"/>
+      <text x="560" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">SC_BandaCucharas — Lógica de Banda y Generación</text>
+      <text x="560" y="65" text-anchor="middle" font-size="13" fill="#cbd5e1">Diagrama de flujo estándar (ISO 5807) — SmartComponent SC_BandaCucharas</text>
+
+      <!-- 1. TERMINAL (ÓVALO INICIO) -->
+      <g filter="url(#shadow)">
+        <rect x="380" y="114" width="360" height="52" rx="26" ry="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="560" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">INICIO (SC_BandaCucharas)</text>
+      </g>
+
+      <!-- Flecha 1 -> 2 -->
+      <line x1="560" y1="166" x2="560" y2="196" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 2. ENTRADA/SALIDA (PARALELOGRAMO INICIAL) -->
+      <g filter="url(#shadow)">
+        <polygon points="315,198 830,198 806,262 291,262" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="560" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Leer entrada: En_Banda2</text>
+        <text x="560" y="244" text-anchor="middle" font-size="11.5" fill="#166534">Leer sensor: LineSensor_2</text>
+      </g>
+
+      <!-- Flecha 2 -> 3 -->
+      <line x1="560" y1="262" x2="560" y2="294" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 3. DECISIÓN PRINCIPAL: ¿En_Banda2 = 1 y NO LineSensor_2? -->
+      <g filter="url(#shadow)">
+        <polygon points="560,296 736,350 560,404 384,350" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="560" y="345" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">¿En_Banda2 = 1</text>
+        <text x="560" y="363" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">y NO LineSensor_2?</text>
+      </g>
+
+      <!-- RAMA SÍ (IZQUIERDA, FLECHA VERDE) -->
+      <path d="M 384 350 L 290 350 L 290 426" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="315" y="326" width="38" height="20" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="334" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- Proceso izq 1 -->
+      <g filter="url(#shadow)">
+        <rect x="120" y="428" width="340" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PhysicsControl: SurfaceVelocity</text>
+        <text x="290" y="474" text-anchor="middle" font-size="11.5" fill="#475569">Enabled = 1 (500 mm/s)</text>
+      </g>
+
+      <line x1="290" y1="492" x2="290" y2="528" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Proceso izq 2 -->
+      <g filter="url(#shadow)">
+        <rect x="120" y="530" width="340" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="556" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Delay 8.0 s (LogicGate_4 AND)</text>
+        <text x="290" y="576" text-anchor="middle" font-size="11.5" fill="#475569">Source_2: Generar cuchara_base</text>
+      </g>
+
+      <line x1="290" y1="594" x2="290" y2="632" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Salida izq 3 -->
+      <g filter="url(#shadow)">
+        <polygon points="135,634 465,634 445,698 115,698" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="290" y="661" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Hay_Cuchara := 0</text>
+        <text x="290" y="681" text-anchor="middle" font-size="11.5" fill="#166534">Moviendo_Cucharas := 1</text>
+      </g>
+
+      <!-- Retorno rama SÍ -->
+      <path d="M 125 666 L 64 666 L 64 230 L 301 230" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+      <!-- RAMA NO (DERECHA, FLECHA ROJA) -->
+      <path d="M 736 350 L 830 350 L 830 426" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="765" y="326" width="40" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="785" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Proceso der 1 -->
+      <g filter="url(#shadow)">
+        <rect x="660" y="428" width="340" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="830" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PhysicsControl: SurfaceVelocity</text>
+        <text x="830" y="474" text-anchor="middle" font-size="11.5" fill="#475569">Enabled = 0 (Detener banda)</text>
+      </g>
+
+      <line x1="830" y1="492" x2="830" y2="528" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Proceso der 2 -->
+      <g filter="url(#shadow)">
+        <rect x="660" y="530" width="340" height="64" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="830" y="556" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">No generar pieza nueva</text>
+        <text x="830" y="576" text-anchor="middle" font-size="11.5" fill="#475569">Mantener cuchara_base en posición</text>
+      </g>
+
+      <line x1="830" y1="594" x2="830" y2="632" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Salida der 3 -->
+      <g filter="url(#shadow)">
+        <polygon points="675,634 1005,634 985,698 655,698" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="830" y="661" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Hay_Cuchara := SensorOut</text>
+        <text x="830" y="681" text-anchor="middle" font-size="11.5" fill="#166534">Moviendo_Cucharas := 0</text>
+      </g>
+
+      <!-- Retorno rama NO -->
+      <path d="M 995 666 L 1056 666 L 1056 230 L 820 230" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+      <text x="1046" y="218" text-anchor="end" font-size="11" font-weight="700" fill="#334155">Ciclo continuo</text>
+
+      <!-- LEYENDA ISO 5807 -->
+      <rect x="160" y="742" width="800" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Inicio/Fin -->
+      <rect x="200" y="756" width="44" height="20" rx="10" ry="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+      <text x="254" y="770" font-size="12" font-weight="600" fill="#334155">Inicio / Fin</text>
+
+      <!-- Proceso -->
+      <rect x="376" y="756" width="40" height="20" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+      <text x="426" y="770" font-size="12" font-weight="600" fill="#334155">Proceso</text>
+
+      <!-- Decisión -->
+      <polygon points="542,754 562,766 542,778 522,766" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+      <text x="572" y="770" font-size="12" font-weight="600" fill="#334155">Decisión</text>
+
+      <!-- Entrada/Salida -->
+      <polygon points="698,756 740,756 732,776 690,776" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <text x="750" y="770" font-size="12" font-weight="600" fill="#334155">Entrada / Salida</text>
+    </svg>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="diagramaSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" class="w-full h-auto block mx-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <!-- Fondo principal -->
+      <rect x="0" y="0" width="1120" height="760" rx="14" fill="#f8fafc"/>
+
+      <!-- Encabezado oscuro -->
+      <rect x="0" y="0" width="1120" height="86" rx="14" fill="#0f172a"/>
+      <rect x="0" y="56" width="1120" height="30" fill="#0f172a"/>
+      <text x="560" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Lógica de Estación — Flujo de Señales E/S</text>
+      <text x="560" y="64" text-anchor="middle" font-size="13" fill="#cbd5e1">Controlador ABB IRB1200_5_90 y SmartComponents · Reto 4: Empaque de Cubiertos Plásticos (ISO 5807)</text>
+
+      <!-- 1. ÓVALO (INICIO) -->
+      <g filter="url(#shadow)">
+        <rect x="360" y="112" width="400" height="54" rx="27" ry="27" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="560" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">INICIO DE SIMULACIÓN</text>
+        <text x="560" y="153" text-anchor="middle" font-size="11.5" fill="#1e40af">(RobotStudio + FlexPendant Virtual)</text>
+      </g>
+
+      <!-- Flecha 1 -> 2 -->
+      <line x1="560" y1="166" x2="560" y2="196" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 2. PARALELOGRAMO (E/S HMI) -->
+      <g filter="url(#shadow)">
+        <polygon points="310,198 830,198 806,258 286,258" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="558" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">HMI ScreenMaker escribe variables PERS</text>
+        <text x="558" y="242" text-anchor="middle" font-size="11.5" fill="#166534">HMI_Iniciar · HMI_Pausar · HMI_Paro · HMI_ResetConteo</text>
+      </g>
+
+      <!-- Flecha 2 -> 3 -->
+      <line x1="560" y1="258" x2="560" y2="288" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 3. SUBRUTINA (RECTÁNGULO CON DOBLE LÍNEA LATERAL) -->
+      <g filter="url(#shadow)">
+        <rect x="350" y="290" width="420" height="68" rx="4" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="366" y1="290" x2="366" y2="358" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="754" y1="290" x2="754" y2="358" stroke="#7e22ce" stroke-width="2"/>
+        <text x="560" y="318" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">Controlador IRB1200_5_90</text>
+        <text x="560" y="340" text-anchor="middle" font-size="12" fill="#6b21a8">Ejecuta Module1 / ChequearHMI()</text>
+      </g>
+
+      <!-- Bifurcación en 4 ramas paralelas -->
+      <line x1="560" y1="358" x2="560" y2="386" stroke="#334155" stroke-width="2"/>
+      <line x1="155" y1="386" x2="965" y2="386" stroke="#334155" stroke-width="2"/>
+      <line x1="155" y1="386" x2="155" y2="412" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="425" y1="386" x2="425" y2="412" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="695" y1="386" x2="695" y2="412" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="965" y1="386" x2="965" y2="412" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- RAMA 1: SC_BandaTenedores -->
+      <g filter="url(#shadow)">
+        <rect x="45" y="414" width="220" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <text x="155" y="438" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SC_BandaTenedores</text>
+        <text x="155" y="458" text-anchor="middle" font-size="11" fill="#475569">Recibe: DO_BandaTenedores</text>
+      </g>
+      <line x1="155" y1="478" x2="155" y2="504" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <g filter="url(#shadow)">
+        <polygon points="56,506 270,506 254,562 40,562" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="155" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">E/S: DI_SensorTenedor</text>
+        <text x="155" y="547" text-anchor="middle" font-size="11" fill="#166534">DI_MovBandaTen</text>
+      </g>
+
+      <!-- RAMA 2: SC_BandaCucharas -->
+      <g filter="url(#shadow)">
+        <rect x="315" y="414" width="220" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <text x="425" y="438" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SC_BandaCucharas</text>
+        <text x="425" y="458" text-anchor="middle" font-size="11" fill="#475569">Recibe: DO_BandaCucharas</text>
+      </g>
+      <line x1="425" y1="478" x2="425" y2="504" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <g filter="url(#shadow)">
+        <polygon points="326,506 540,506 524,562 310,562" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="425" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">E/S: DI_SensorCuchara</text>
+        <text x="425" y="547" text-anchor="middle" font-size="11" fill="#166534">DI_MovBandaCuch</text>
+      </g>
+
+      <!-- RAMA 3: SC_BandaCajas -->
+      <g filter="url(#shadow)">
+        <rect x="585" y="414" width="220" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <text x="695" y="438" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SC_BandaCajas</text>
+        <text x="695" y="456" text-anchor="middle" font-size="10.2" fill="#475569">Recibe: DO_BandaCajas /</text>
+        <text x="695" y="470" text-anchor="middle" font-size="10.2" fill="#475569">DO_DespacharCaja</text>
+      </g>
+      <line x1="695" y1="478" x2="695" y2="504" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <g filter="url(#shadow)">
+        <polygon points="596,506 810,506 794,562 580,562" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="695" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">E/S: DI_SensorCaja</text>
+        <text x="695" y="547" text-anchor="middle" font-size="11" fill="#166534">DI_MovBandaBan</text>
+      </g>
+
+      <!-- RAMA 4: SC_Ventosa -->
+      <g filter="url(#shadow)">
+        <rect x="855" y="414" width="220" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <text x="965" y="438" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SC_Ventosa</text>
+        <text x="965" y="458" text-anchor="middle" font-size="11" fill="#475569">Recibe: DO_Ventosa</text>
+      </g>
+      <line x1="965" y1="478" x2="965" y2="504" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+      <g filter="url(#shadow)">
+        <polygon points="866,506 1080,506 1064,562 850,562" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="965" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">E/S: Attacher_2 / Detacher</text>
+        <text x="965" y="547" text-anchor="middle" font-size="11" fill="#166534">(Agarre / Libera)</text>
+      </g>
+
+      <!-- Unión de las 4 ramas -->
+      <line x1="155" y1="562" x2="155" y2="588" stroke="#334155" stroke-width="2"/>
+      <line x1="425" y1="562" x2="425" y2="588" stroke="#334155" stroke-width="2"/>
+      <line x1="695" y1="562" x2="695" y2="588" stroke="#334155" stroke-width="2"/>
+      <line x1="965" y1="562" x2="965" y2="588" stroke="#334155" stroke-width="2"/>
+      <line x1="155" y1="588" x2="965" y2="588" stroke="#334155" stroke-width="2"/>
+      <line x1="560" y1="588" x2="560" y2="612" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 5. PARALELOGRAMO FINAL (ACTUALIZACIÓN FLEXPENDANT) -->
+      <g filter="url(#shadow)">
+        <polygon points="285,614 855,614 831,674 261,674" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="558" y="638" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Actualización en tiempo real en FlexPendant</text>
+        <text x="558" y="658" text-anchor="middle" font-size="11.5" fill="#166534">LEDs de estado · T1..T5 · C1..C5 · Cajas · Ciclo (s)</text>
+      </g>
+
+      <!-- Flecha de realimentación hacia IRB1200_5_90 -->
+      <path d="M 843 644 L 1094 644 L 1094 324 L 772 324" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+      <text x="1084" y="314" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">Ciclo continuo de control E/S</text>
+
+      <!-- LEYENDA ISO 5807 -->
+      <rect x="110" y="696" width="900" height="46" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Inicio/Fin -->
+      <rect x="142" y="709" width="44" height="20" rx="10" ry="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+      <text x="196" y="723" font-size="11.5" font-weight="600" fill="#334155">Inicio / Fin</text>
+
+      <!-- Proceso -->
+      <rect x="304" y="709" width="40" height="20" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+      <text x="354" y="723" font-size="11.5" font-weight="600" fill="#334155">Proceso</text>
+
+      <!-- Decisión -->
+      <polygon points="462,707 482,719 462,731 442,719" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <text x="492" y="723" font-size="11.5" font-weight="600" fill="#334155">Decisión</text>
+
+      <!-- Entrada/Salida -->
+      <polygon points="600,709 642,709 634,729 592,729" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <text x="652" y="723" font-size="11.5" font-weight="600" fill="#334155">Entrada / Salida</text>
+
+      <!-- Subrutina -->
+      <rect x="794" y="709" width="44" height="20" rx="2" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.6"/>
+      <line x1="800" y1="709" x2="800" y2="729" stroke="#7e22ce" stroke-width="1.6"/>
+      <line x1="832" y1="709" x2="832" y2="729" stroke="#7e22ce" stroke-width="1.6"/>
+      <text x="848" y="723" font-size="11.5" font-weight="600" fill="#334155">Subrutina</text>
+    </svg>

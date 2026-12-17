@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="diagramaSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820" class="w-full h-auto block mx-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+        </marker>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <!-- Fondo principal -->
+      <rect x="0" y="0" width="1120" height="820" rx="14" fill="#f8fafc"/>
+
+      <!-- Encabezado oscuro -->
+      <rect x="0" y="0" width="1120" height="88" rx="14" fill="#0f172a"/>
+      <rect x="0" y="56" width="1120" height="32" fill="#0f172a"/>
+      <text x="560" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">SC_Ventosa — Lógica de Succión, Detección y Agarre</text>
+      <text x="560" y="65" text-anchor="middle" font-size="13" fill="#cbd5e1">Diagrama de flujo estándar (ISO 5807) — SmartComponent SC_Ventosa</text>
+
+      <!-- 1. TERMINAL (ÓVALO INICIO) -->
+      <g filter="url(#shadow)">
+        <rect x="380" y="114" width="360" height="52" rx="26" ry="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="560" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">INICIO (SC_Ventosa)</text>
+      </g>
+
+      <!-- Flecha 1 -> 2 -->
+      <line x1="560" y1="166" x2="560" y2="196" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 2. ENTRADA/SALIDA (PARALELOGRAMO INICIAL) -->
+      <g filter="url(#shadow)">
+        <polygon points="315,198 830,198 806,262 291,262" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="560" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Leer entrada: Succion (DO_Ventosa)</text>
+        <text x="560" y="244" text-anchor="middle" font-size="11.5" fill="#166534">Timer (Intervalo = 0.1 s, Repeat = True)</text>
+      </g>
+
+      <!-- Flecha 2 -> 3 -->
+      <line x1="560" y1="262" x2="560" y2="294" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 3. DECISIÓN PRINCIPAL: ¿Succion = 1? -->
+      <g filter="url(#shadow)">
+        <polygon points="560,296 710,348 560,400 410,348" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="560" y="344" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">¿Succion = 1?</text>
+        <text x="560" y="362" text-anchor="middle" font-size="11" fill="#92400e">(DO_Ventosa activa)</text>
+      </g>
+
+      <!-- RAMA SÍ (IZQUIERDA, FLECHA VERDE) -->
+      <path d="M 410 348 L 290 348 L 290 420" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="315" y="324" width="38" height="20" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="334" y="338" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- Proceso izq 1 -->
+      <g filter="url(#shadow)">
+        <rect x="135" y="422" width="310" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="448" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Activar LineSensor_2</text>
+        <text x="290" y="468" text-anchor="middle" font-size="11.5" fill="#475569">y actualizar Positioner (TCP)</text>
+      </g>
+
+      <!-- Flecha izq 1 -> Decisión 2 -->
+      <line x1="290" y1="484" x2="290" y2="516" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Decisión 2: ¿Detecta cubierto en LineSensor_2? -->
+      <g filter="url(#shadow)">
+        <polygon points="290,518 448,572 290,626 132,572" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="290" y="566" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">¿Detecta cubierto</text>
+        <text x="290" y="584" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">en LineSensor_2?</text>
+      </g>
+
+      <!-- Rama SÍ de Decisión 2 -> Attacher_2 -->
+      <line x1="290" y1="626" x2="290" y2="656" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+      <rect x="298" y="630" width="36" height="19" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+      <text x="316" y="643" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">SÍ</text>
+
+      <!-- Proceso izq 2: Attacher_2 -->
+      <g filter="url(#shadow)">
+        <rect x="135" y="658" width="310" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="290" y="684" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Attacher_2: Fijar cubierto al TCP</text>
+        <text x="290" y="704" text-anchor="middle" font-size="11.5" fill="#475569">(Mount = False)</text>
+      </g>
+
+      <!-- Rama NO de Decisión 2 -> vuelve al bucle de lectura (flecha roja) -->
+      <path d="M 132 572 L 66 572 L 66 230 L 301 230" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="78" y="548" width="38" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="97" y="562" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Retorno desde Attacher_2 hacia el bucle de lectura -->
+      <path d="M 135 689 L 66 689 L 66 572" fill="none" stroke="#334155" stroke-width="2"/>
+
+      <!-- RAMA NO (DERECHA, FLECHA ROJA) -->
+      <path d="M 710 348 L 830 348 L 830 420" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+      <rect x="762" y="324" width="40" height="20" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="782" y="338" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">NO</text>
+
+      <!-- Proceso der 1: LogicGate [NOT] -->
+      <g filter="url(#shadow)">
+        <rect x="675" y="422" width="310" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="830" y="448" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">LogicGate [NOT] = 1</text>
+        <text x="830" y="468" text-anchor="middle" font-size="11.5" fill="#475569">Desactivar LineSensor_2</text>
+      </g>
+
+      <!-- Flecha der 1 -> der 2 -->
+      <line x1="830" y1="484" x2="830" y2="538" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Proceso der 2: Detacher -->
+      <g filter="url(#shadow)">
+        <rect x="675" y="540" width="310" height="62" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="830" y="566" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Detacher: Soltar cubierto</text>
+        <text x="830" y="586" text-anchor="middle" font-size="11.5" fill="#475569">(KeepPosition = True)</text>
+      </g>
+
+      <!-- Flecha der 2 -> E/S der 3 -->
+      <line x1="830" y1="602" x2="830" y2="656" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- E/S der 3: Actualizar estado de agarre -->
+      <g filter="url(#shadow)">
+        <polygon points="675,658 1005,658 985,720 655,720" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="830" y="684" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Actualizar estado de agarre</text>
+        <text x="830" y="704" text-anchor="middle" font-size="11.5" fill="#166534">Pieza liberada en caja</text>
+      </g>
+
+      <!-- Retorno desde rama NO hacia el bucle de lectura -->
+      <path d="M 995 689 L 1056 689 L 1056 230 L 820 230" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+      <text x="1046" y="218" text-anchor="end" font-size="11" font-weight="700" fill="#334155">Bucle continuo (0.1 s)</text>
+
+      <!-- LEYENDA ISO 5807 -->
+      <rect x="160" y="750" width="800" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Inicio/Fin -->
+      <rect x="200" y="764" width="44" height="20" rx="10" ry="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+      <text x="254" y="778" font-size="12" font-weight="600" fill="#334155">Inicio / Fin</text>
+
+      <!-- Proceso -->
+      <rect x="376" y="764" width="40" height="20" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+      <text x="426" y="778" font-size="12" font-weight="600" fill="#334155">Proceso</text>
+
+      <!-- Decisión -->
+      <polygon points="542,762 562,774 542,786 522,774" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+      <text x="572" y="778" font-size="12" font-weight="600" fill="#334155">Decisión</text>
+
+      <!-- Entrada/Salida -->
+      <polygon points="698,764 740,764 732,784 690,784" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <text x="750" y="778" font-size="12" font-weight="600" fill="#334155">Entrada / Salida</text>
+    </svg>
