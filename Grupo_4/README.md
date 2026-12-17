@@ -17,6 +17,9 @@
 
 ## 1. Descripción de la Solución y Alistamiento de la Celda
 
+<img width="1527" height="664" alt="image" src="https://github.com/user-attachments/assets/acf1bf4d-d59f-4d80-ba38-466cf1cd400e" />
+
+
 En este proyecto se desarrolló y validó en **ABB RobotStudio** una celda industrial virtual 100 % automatizada para el **Reto 4: Empaque de Cubiertos Plásticos**, donde un manipulador **ABB IRB 1200-5/0.9** (`IRB1200_5_90`, controlador **RobotWare 6.16**) recoge tenedores y cucharas plásticos desde dos bandas transportadoras independientes, los reorienta durante el traslado y los deposita ordenadamente en una caja de **10 compartimentos (5 tenedores `T1–T5` y 5 cucharas `C1–C5`)** que llega y se despacha sobre una tercera banda.
 
 ### 1.1 Justificación del Robot Seleccionado
