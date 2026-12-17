@@ -173,8 +173,7 @@ Indicadores booleanos de E/S (LEDs 0 / 1):
 
 ## Video de sustentación y simulación (15 min)
 
-- **Ver video completo en Google Drive:** [Video de sustentación - Grupo 6 (ABB IRB 460)]([PEGA_AQUI_TU_ENLACE](https://drive.google.com/file/d/1p3OGHs1pIcfE8Hp1tfqhvXmC23aYewla/view?usp=sharing)
-
+- **Ver video completo en Google Drive:** [Video de sustentación - Grupo 6 (ABB IRB 460)]([PEGA_AQUI_TU_ENLACE]((https://drive.google.com/file/d/1p3OGHs1pIcfE8Hp1tfqhvXmC23aYewla/view?usp=sharing))
 
 
 
