@@ -171,6 +171,10 @@ Indicadores booleanos de E/S (LEDs 0 / 1):
 | **Señales y Contadores** | LEDs `0` / `1` | `DI_SensorBulto`, `DO_BandaBultos`, `DI_SensorEstiba`, `DO_BandaEstibas`, `DO_Gripper` | Estado en tiempo real de sensores, bandas y efector final. |
 | **Señales y Contadores** | `Estibas`, `Siguiente`, `Ciclo`, `Estado` | `nEstibas`, `sSiguiente`, `sCiclo`, `sEstado` | Métricas de producción, tiempo de ciclo y estado del controlador (`HOME`, `RUN`, `PAUSE`, `WAIT`). |
 
+## Video de sustentación y simulación (15 min)
+
+- **Ver video completo en Google Drive:** [Video de sustentación - Grupo 6 (ABB IRB 460)]([PEGA_AQUI_TU_ENLACE](https://drive.google.com/file/d/1p3OGHs1pIcfE8Hp1tfqhvXmC23aYewla/view?usp=sharing)
+
 
 
 
