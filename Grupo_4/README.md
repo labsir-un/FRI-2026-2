@@ -86,7 +86,9 @@ Describe el ciclo principal `PROC main()` y la subrutina de monitoreo y segurida
   - Un bloque `Timer` configurado con **`Interval = 0.1 s`** (`Repeat = True`) evalúa continuamente la detección del cubierto y dispara `Attacher_2` (`Mount = False`).
   - Cuando `DO_Ventosa = 0`, `LogicGate [NOT]` apaga el sensor y activa `Detacher` (`KeepPosition = True`), liberando el cubierto exactamente dentro de su compartimento.
 
-> 📸 *[Insertar aquí captura del modelo CAD de la ventosa y su marco TCP]*
+<img width="876" height="465" alt="image" src="https://github.com/user-attachments/assets/3bdb0f95-7e1a-4c2a-8eab-66d60ead192f" />
+<img width="455" height="487" alt="image" src="https://github.com/user-attachments/assets/7775dfaf-2862-4c35-a07b-e923d47faaf7" />
+
 
 ---
 
@@ -642,7 +644,8 @@ Se diseñó una interfaz en una sola pantalla para el **FlexPendant virtual** qu
 - **Contadores y estado del sistema:** `Tenedores`, `Cucharas`, `Cajas` completadas, `Siguiente` compartimento (`T1..C5`), tiempo de **`Ciclo`** (`s`) y **`Estado`** (`RUN`, `PAUSA`, `PARO`).
 - **Controles de operación (Switches):** **`INICIAR`**, **`PAUSAR`**, **`PARAR`** y **`Reiniciar Conteo`**.
 
-> 📸 *[Insertar aquí captura de la pantalla de ScreenMaker en ejecución]*
+> <img width="960" height="516" alt="image" src="https://github.com/user-attachments/assets/9f7f7fbd-43d8-4e40-8a8b-808d02ae87ba" />
+
 
 ---
 
