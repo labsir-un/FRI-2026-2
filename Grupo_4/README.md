@@ -11,7 +11,7 @@
 **Docentes:** Ricardo Emiro Ramirez Heredia - Pedro Fabian Cardenas  
 **Carpeta proyecto con Estación RobotStudio (Pack and Go `.rspag`):** (https://drive.google.com/drive/folders/1xbY1QKz02wUqVvZpmi2scH0s6CysqSSp?usp=drive_link)
 
-**Video de Presentación :** [Pegar enlace de YouTube / Drive con Intro LabSIR]
+**Video de Presentación :** https://drive.google.com/file/d/1GQ9CgoptiU5eSHRjQnqpIlUIfMiDtQnh/view?usp=sharing
 
 ---
 
