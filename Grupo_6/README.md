@@ -116,31 +116,45 @@ Holguras (clearance): Cada ciclo incluye offsets verticales previos y posteriore
 
 La interfaz de usuario (HMI_Reto5) se diseñó en ABB ScreenMaker para ejecutarse en el FlexPendant virtual del controlador. Su función es supervisar el estado del paletizado en tiempo real y permitir al operador controlar el ciclo sin modificar el código RAPID.
 
-1. Controles de operación y configuración
-Todos los botones y campos de entrada están vinculados directamente a variables persistentes (PERS) definidas en Module1:
+1. Descripción indicadores de tu interfaz
 
-Iniciar (bIniciar): Arranca el ciclo automático de paletizado (EjecutarEstiba). También se utiliza para reanudar el proceso cuando se encuentra en pausa (bPausar := FALSE).
+Encabezado superior (INTERFAZ DE FLEX PENDANT - Reto 5): Muestra el título del proyecto y un indicador rojo de estado en la esquina derecha (PARO) para alertar cuando el controlador o el ciclo no están en ejecución.
 
-Pausar (bPausar): Activa la interrupción inmediata TRAP trPausa, deteniendo el movimiento del robot (StopMove) y apagando las bandas (DO_BandaBultos y DO_BandaEstibas) sin perder el punto de la trayectoria ni duplicar bultos.
+Encabezado superior (INTERFAZ DE FLEX PENDANT - Reto 5): Muestra el título del proyecto y un indicador rojo de estado en la esquina derecha (PARO) para alertar cuando el controlador o el ciclo no están en ejecución.
 
-Ir a home (bIrHome): Detiene la banda de alimentación, limpia el candado bBultoEnBanda, aborta el ciclo actual de forma segura y retorna el manipulador ABB IRB 460 a la posición pHome.
+Panel izquierdo (Estiba Actual):
 
-Reiniciar (bReiniciar): Restablece a cero el contador de estibas terminadas (nEstibas), apaga los indicadores de capa y actualiza los textos de progreso y tiempo de ciclo.
+   Mapa visual del mosaico (P1 a P5): Representa la disposición física real de la capa impar (tres bultos longitudinales P1, P2, P3 y dos    rotados -90° arriba: P4, P5). Se iluminan mediante las banderas bPos1–bPos5 al sujetar cada bulto.
 
-Selector de capas (nCapasEstiba): Permite definir la altura de la estiba entre 1 y 5 capas (saturado por seguridad dentro de main() con maxCapas := 5).
+   Progreso: Capa: 0 / 2 (sCapaTxt) y Bultos: 0 / 10 (sBultosTxt).
 
-2. Monitoreo en tiempo real y visualización de capa
-La pantalla despliega las métricas operativas actualizadas durante la ejecución:
+   Configuración: Campo editable Capas por Estiba: 2 (nCapasEstiba), restringido por código entre 1 y 5.
 
-Estado del sistema (sEstado): Indica la condición operativa actual (RUN, PAUSE, WAIT, HOME o STOP).
+Panel superior derecho (Control del Ciclo):
 
-Contadores y progreso: Muestra el avance de capas (sCapaTxt, ej. 1 / 5), el total de bultos colocados (sBultosTxt, ej. 5 / 25), el acumulado de estibas evacuadas (nEstibas) y el identificador del siguiente bulto del mosaico (sSiguiente, P1 a P5).
+   Iniciar (verde, bIniciar): arranca o reanuda el ciclo automático.
 
-Tiempo de ciclo (sCiclo): Despliega la duración en segundos del último ciclo de pick-and-place medido con el reloj interno relojCiclo.
+   Pausar (naranja, bPausar): dispara la interrupción TRAP trPausa deteniendo robot y bandas.
 
-Mapa visual de la capa actual (bPos1 – bPos5): Cinco indicadores booleanos que se encienden de forma progresiva al momento en que Griper_Dedos sujeta cada bulto (MarcarPosicion pos) y se limpian al iniciar una nueva capa (LimpiarCapa).
+   Ir a Home (azul, bIrHome): aborta el ciclo de forma segura y retorna el IRB 460 a pHome.
 
-### Interfaz Gráfica de Operación (`HMI_Reto5`)
+   Reiniciar Conteo (rojo oscuro, bReiniciar): pone en cero los contadores y limpia los indicadores visuales.
+   
+Panel inferior derecho (Señales y Contadores):
+
+Indicadores booleanos de E/S (LEDs 0 / 1):
+
+   Bulto Detectado (DI_SensorBulto)
+   
+   Banda de Bultos (DO_BandaBultos)
+   
+   Estiba en Posición (DI_SensorEstiba — aparece encendido en 1 amarillo en tu captura)
+   
+   Banda de Estibas (DO_BandaEstibas)
+   
+   Gripper Cerrado (DO_Gripper)
+   
+   Métricas de ciclo: Estibas: 0 (nEstibas), Siguiente: P1 (sSiguiente), Ciclo: 0.0 s (sCiclo) y Estado: HOME (sEstado).   
 
 <img width="1078" height="611" alt="WhatsApp Image 2026-12-16 at 6 49 03 PM (1)" src="https://github.com/user-attachments/assets/5790f9e2-17cc-4c78-8529-346347da9157" />
 
