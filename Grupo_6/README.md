@@ -142,7 +142,8 @@ Mapa visual de la capa actual (bPos1 – bPos5): Cinco indicadores booleanos que
 
 ### Interfaz Gráfica de Operación (`HMI_Reto5`)
 
-*(Arrastra aquí tu captura de pantalla del FlexPendant)*
+<img width="1078" height="611" alt="WhatsApp Image 2026-12-16 at 6 49 03 PM (1)" src="https://github.com/user-attachments/assets/5790f9e2-17cc-4c78-8529-346347da9157" />
+
 
 | Sección en pantalla | Elemento / Indicador | Variable / Señal en `Module1` | Función |
 | :--- | :--- | :--- | :--- |
